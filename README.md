@@ -2,7 +2,7 @@
 
 A Pinterest-style image board built with Django, Django REST Framework, JavaScript and Tailwind CSS 4.
 
-![PinIt home page](screenshots/home.png)
+![PinIt home page](screenshots/home.PNG)
 
 
 ## Features
