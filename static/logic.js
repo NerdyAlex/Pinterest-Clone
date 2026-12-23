@@ -37,7 +37,7 @@ async function editTitle(pin) {
 // so it is never treated as HTML.
 function createCard(pin, currentUser) {
     const card = document.createElement("div");
-    card.className = "relative break-inside-avoid mb-5 w-[180px]";
+    card.className = "relative break-inside-avoid mb-5 w-[190px] lg:w-[250px]";
     card.innerHTML = `
         <img class="pin-img rounded-2xl w-full h-auto" alt="">
         <p class="pin-title"></p>
