@@ -3,22 +3,26 @@ from .models import Pin
 
 
 class TitlePinSerializer(serializers.ModelSerializer):
-    img_url = serializers.SerializerMethodField()
 
     class Meta:
         model = Pin
-        fields = ['title', 'img_url']
+        fields = ['title']
 
 
 
 class PinSerializer(serializers.ModelSerializer):
     img_url = serializers.SerializerMethodField()
     author = serializers.StringRelatedField()
-    
+    like_count = serializers.IntegerField(source="likes.count", read_only=True)
+    liked = serializers.SerializerMethodField()
+
+
+    def get_liked(self, obj):
+        return obj.likes.filter(id=self.context["request"].user.id).exists()
 
     class Meta:
         model = Pin
-        fields = '__all__'
+        exclude = ['likes']
 
    
     def get_img_url(self, obj):

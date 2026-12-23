@@ -9,6 +9,7 @@ urlpatterns = [
     path("delete/<str:pk>/", views.delete, name='delete'),
     path("create/", views.create, name='create'),
     path("getUser/", views.getUser, name='get-user'),
+    path("like/<int:pk>/", views.like, name='like'),
     path("updatetitle/<str:pk>/", views.updatetitle, name='updatetitle'),
    
 
